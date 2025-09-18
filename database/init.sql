@@ -1,0 +1,17 @@
+CREATE DATABASE IF NOT EXISTS todoapp CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+USE todoapp;
+
+CREATE TABLE IF NOT EXISTS todos (
+	id INT AUTO_INCREMENT PRIMARY KEY,
+	text VARCHAR(255) NOT NULL,
+	completed BOOLEAN DEFAULT FALSE,
+	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+	updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP )ENGINE=InnoDB DEFAULT CHARSET=utf8mb4_unicode_ci;
+	INSERT INTO todos (text,completed) VALUES
+	('学习Docker基础知识', TRUE),
+	('创建第一个Web应用', FALSE),
+	('学习docker-compose', FALSE),
+	('部署应用到服务器', FALSE);
+
+SELECT * FROM todos;
